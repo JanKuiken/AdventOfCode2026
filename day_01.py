@@ -1,9 +1,9 @@
 """
-Advent of Code 2025, day 1
+Advent of Code 2026, day 1
 """
 import aoc_lib as aoc
 
-# lines = aoc.lines_from_file('input_01.txt')
+lines = aoc.lines_from_file('input_01.txt')
 
 
 print('answer part 1 :', )
