@@ -30,3 +30,26 @@ answer_2 = l[0][1] * l[1][1] * l[2][1]
 
 print('\n => answer part 2 :', answer_2)
 
+
+
+# ok, let's do it again without collections.Counter...
+
+print("\n without the luxurious collections.Counter")
+
+counting = {}
+for number in numbers:
+    if number in counting.keys():
+        counting[number] += 1
+    else:
+        counting[number] = 1
+
+l = [(v,k) for k,v in counting.items()]
+l.sort()
+
+answer_2 = l[0][1] * l[1][1] * l[2][1]  
+answer_1 = l[-1][1] * l[-2][1] * l[-3][1]  
+
+print('\n => answer part 1 :', answer_1)
+print('\n => answer part 2 :', answer_2)
+
+
