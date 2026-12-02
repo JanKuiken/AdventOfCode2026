@@ -47,7 +47,7 @@ lines = aoc.lines_from_file('input_02.txt')
 program = lines[0]
 answer_1 = total_distance(program)
 
-print(f'\n => answer part 1 : {answer_1}\n')
+print(f'\n => answer part 1 : {answer_1} \n')
 
 # ===== Part 2 =================================================
 
@@ -58,7 +58,9 @@ print(f'\n => answer part 1 : {answer_1}\n')
 c = Counter(program)
 print(c.keys(), 'distinct colors:', len(c.keys()))
 
-# aha, we are missing the color 'y', this might influence are approach.. 
+# aha, we are missing the color 'y', this might influence our approach...
+# unite the colors for six step distances...
+# optimize inter color steps...  
 #  - first all 'r' colors
 #  - then all our 'v' (inter color step 5)
 #  - then all our 'b' (inter color step 5)
@@ -73,9 +75,9 @@ rearagened_program =   'r' * c['r']  \
                      + 'y' * c['y']  \
                      + 'o' * c['o']  
 
-# don't think the missing color is of importance....
+# don't think the missing color is of importance...
 
 answer_2 = total_distance(rearagened_program)
 
-print(f'\n => answer part 2 : {answer_2}\n')
+print(f'\n => answer part 2 : {answer_2} \n')
 
