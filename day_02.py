@@ -2,7 +2,6 @@
 Advent of Code 2026, day 2
 """
 
-from itertools import product
 from collections import Counter
 
 import aoc_lib as aoc
@@ -28,8 +27,10 @@ def determine_distance(c1, c2):
     return pos2 - pos1
 
 # create a distance table for each possible color combination
-distance_table = { (c1,c2) : determine_distance(c1,c2)
-                   for c1,c2 in product('roygbv', repeat=2) }
+distance_table = {}
+for c1 in 'roygbv':
+    for c2 in 'roygbv':
+        distance_table[(c1,c2)] = determine_distance(c1,c2)
 
 def total_distance(program):
     """
