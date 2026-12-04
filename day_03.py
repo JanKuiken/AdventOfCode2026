@@ -31,43 +31,47 @@ print(f'\n => answer part 1 : {squares} \n')
 
 # hmm, this is skewed...
 # should we use our TableCell class from previous years...?
-# what could it do anyway...?
 
 aoc.TableCell.max_row = rows
 aoc.TableCell.max_col = cols
 
-lr = aoc.TableCell(rows-1, cols-1) # short for lower-right
-print(lr, forest[lr.row][lr.col])
-
+# let's find skewed squares!
+squares = 0
 for cell in aoc.TableCell.iterate():
     if forest[cell.row][cell.col] == '#':
-        to_lr = lr - cell
-        drow = to_lr.row
-        dcol = to_lr.col
-        for vector_row in range(1, drow+1):
-            for vector_col in range(1, dcol+1):
-                v1 = aoc.TableCell( vector_row, vector_col)
-                v2 = aoc.TableCell( vector_col,-vector_row)
+
+        # take care with the ranges we want to check...
+        #
+        #      ..................
+        #      ....#_____________    # - current cell
+        #      .....__1__________    _ - total area to check (
+        #      ....._____________    1 - first pos to check (three left, one down)
+        #      ...2._____________    2 - second pos to check (one right, three down)
+        #      ....._3___________    3 - third pos to check (two left, four down)
+        #      ....._____________ 
+        #
+
+        for vector_row in range(0, rows - cell.row):
+            for vector_col in range(1, cols - cell.col):
+
+                v1 = aoc.TableCell(vector_row, vector_col)
                 pos1 = cell + v1
-                pos2 = cell + v2
-                pos3 = cell + v1 + v2
-                if      pos1.isInbounds()  \
-                    and pos2.isInbounds()  \
-                    and pos3.isInbounds() :
+                if forest[pos1.row][pos1.col] == '#':
 
-                    if      forest[pos1.row][pos1.col] == '#'  \
-                        and forest[pos2.row][pos2.col] == '#'  \
-                        and forest[pos3.row][pos3.col] == '#' :
+                    # rotate vector 90 degrees clockwise
+                    v2 = aoc.TableCell(vector_col,-vector_row)
+                    pos2 = cell + v2
 
-                           # we have found a square!                            
+                    if pos2.isInbounds() and forest[pos2.row][pos2.col] == '#':
+
+                        pos3 = cell + v1 + v2
+    
+                        if pos3.isInbounds() and forest[pos3.row][pos3.col] == '#':
+
+                            # we have found a square!                            
                             squares += 1
 
 
 print(f'\n => answer part 2 : {squares} \n')
-
-
-
-
-
 
 
