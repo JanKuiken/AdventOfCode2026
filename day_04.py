@@ -29,11 +29,10 @@ for barcode, instruction in zip(test_barcodes, test_answers):
 total_number_of_instructions = 0
 
 
-for ib, barcode in enumerate(barcodes):
+def handle_barcode(barcode):
+    global total_number_of_instructions
 
     print('\nbarcode        :', ib, barcode)
-    done_with_barcode = False
-    
     
     for instruction_length in range(1, len(barcode)+1):
 
@@ -59,16 +58,20 @@ for ib, barcode in enumerate(barcodes):
             print('instruction    :', "".join(instruction))
             total_number_of_instructions += len(instruction)
             print('total instr.   :', total_number_of_instructions)
-            done_with_barcode = False
             break
 
 
+for ib, barcode in enumerate(barcodes):
+    handle_barcode(barcode)
 
 print(f'\n => answer part 1 : {total_number_of_instructions} \n')
 
 # ===== Part 2 =================================================
 
-answer_2 = None
+super_barcode = "".join(barcodes)
 
-print(f'\n => answer part 2 : {answer_2} \n')
+total_number_of_instructions = 0
+handle_barcode(super_barcode)
+
+print(f'\n => answer part 2 : {total_number_of_instructions} \n')
 

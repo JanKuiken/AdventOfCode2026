@@ -19,7 +19,7 @@ existing code and then decided to `rm day_04.py`.... and start over...
 
 day 4, part 1 finished....
 
-
+... and then part 2 was easy!
 
 
 
