@@ -22,4 +22,14 @@ day 4, part 1 finished....
 ... and then part 2 was easy!
 
 
+## day 5
+
+part 1 was pretty straight forward, `combinations_with_replacement` from 
+`itertools` did much of the heavy lifting. Only thing that went wrong that
+we had to permutate the combinations, `permutaions` from the same library
+to the rescue.
+
+Reading the part 2 description made me worry about endless loops, perhaps
+a `been_there_done_that` container might save me..., Let's go
+
 
