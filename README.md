@@ -32,4 +32,6 @@ to the rescue.
 Reading the part 2 description made me worry about endless loops, perhaps
 a `been_there_done_that` container might save me..., Let's go
 
+That was fun, using a stack to track where we are and a dict to remeber what
+we have done (sorry some comment lines in dutch)
 

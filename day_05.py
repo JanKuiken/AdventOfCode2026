@@ -5,8 +5,8 @@ import aoc_lib as aoc
 from itertools import combinations_with_replacement, permutations
 
 
-lines = aoc.lines_from_file('test_input_05.txt')
-#lines = aoc.lines_from_file('input_05.txt')
+#lines = aoc.lines_from_file('test_input_05.txt')
+lines = aoc.lines_from_file('input_05.txt')
 
 # clean up the input a bit
 print('raw data :', lines)
@@ -52,11 +52,7 @@ def handle_button(current_value, button):
             raise ValueError('oops, should not have happened....')
 
 # oke let's go
-start_value = "0"
 every_number_within_three_button_presses = set()
-every_number_within_three_button_presses.add(int(start_value))
-
-bah = dict()
 
 for number_of_pushes in [1,2,3]:
 
@@ -68,13 +64,6 @@ for number_of_pushes in [1,2,3]:
                 value = handle_button(value, pushed)
             every_number_within_three_button_presses.add(int(value))
 
-            bah[value] = pushed_buttons
-
-ks = bah.keys()
-ks = list(int(k) for k in ks)
-ks.sort()
-for k in ks:
-    print(k, bah[str(k)])
 
 answer_1 = sum(int(si) for si in list(every_number_within_three_button_presses))
 
@@ -84,5 +73,87 @@ print(f'\n => answer part 1 : {answer_1} \n')
 
 answer_2 = None
 
+
+# hmm,...
+# five digits value's are not valid
+# endless loops are a danger   (for instance '7', 'bksp', '7', 'bksp', ......)
+# for each number below 10000 we must check:
+#    - can a button result in a new valid number
+# maar welke numbers kunnen we sowieso berijken....
+# we moeten voor elk reachable number bijhouden of een volgende button danwel
+# bij een ongeldige value terecht komt of een value die we al gechecked hebben...
+
+# we gaan iets met depth-first doen:
+#  - met een queue houden we bij bij welke value we zijn en hou we daar zijn gekomen
+#  - we werken de buttons af in de volgorde van de lijst
+#  - in een dictionary (key is value) houden we bij:
+#    welke knop we als laatste hebben gebruikt.
+
+# voor het gemak...:
+
+next_button = {k:v for k,v in zip([None] + buttons, buttons+['done'])}
+
+from collections import deque
+
+# hmm..., deque has not a peek function...
+def peek(a_deque):
+    value = a_deque.pop()
+    a_deque.append(value)
+    return value
+
+
+# initialize our stuff
+stack = deque()
+stack.append('0')        # we start at 0 (as a string)
+history = {'0' : None}   # we haven't push any button at None
+
+while (True):
+
+    current_value = peek(stack)
+
+    # this is the end...
+    if current_value == '0' and next_button[history['0']] == 'done':
+        history['0'] = 'done'  # only to finalize the administration
+        break
+        
+    # now we go into the deep...
+    # press the next button for the current value
+    button_to_press = next_button[history[current_value]]
+    history[current_value] = button_to_press
+    
+    # print(current_value, button_to_press)
+
+    if button_to_press == 'done':
+    
+        # we are done for this button, let's back track
+        stack.pop()
+
+    else:
+    
+        new_value = handle_button(current_value, button_to_press)
+
+        if len(str(new_value)) >= 5:
+            # don't bother we'll try the next key
+            pass
+        elif new_value in history.keys():
+            # don't bother we'll be there on our way back
+            pass
+        else:
+            # we are going deeper...
+            stack.append(new_value)
+            history[new_value] = None   
+
+
+print("we zijn er uit...")
+
+answer_2 = sum(int(i) for i in history.keys())
+
 print(f'\n => answer part 2 : {answer_2} \n')
+
+
+
+
+
+
+
 
