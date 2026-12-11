@@ -71,36 +71,25 @@ print(f'\n => answer part 1 : {answer_1} \n')
 
 # ===== Part 2 =================================================
 
-answer_2 = None
-
-
 # hmm,...
 # five digits value's are not valid
 # endless loops are a danger   (for instance '7', 'bksp', '7', 'bksp', ......)
-# for each number below 10000 we must check:
-#    - can a button result in a new valid number
-# maar welke numbers kunnen we sowieso berijken....
-# we moeten voor elk reachable number bijhouden of een volgende button danwel
-# bij een ongeldige value terecht komt of een value die we al gechecked hebben...
 
-# we gaan iets met depth-first doen:
-#  - met een queue houden we bij bij welke value we zijn en hou we daar zijn gekomen
-#  - we werken de buttons af in de volgorde van de lijst
-#  - in een dictionary (key is value) houden we bij:
-#    welke knop we als laatste hebben gebruikt.
+# we are going depth-first:
+#  - a queue remembers where we are are and how we got there
+#  - buttons are handled in the order given
+#  - a dictionary (key is value) remembers buttons pressed
 
-# voor het gemak...:
-
+# create confienience dictionary:
 next_button = {k:v for k,v in zip([None] + buttons, buttons+['done'])}
 
 from collections import deque
 
-# hmm..., deque has not a peek function...
+# hmm..., a deque has not a peek method.., let's roll our own.
 def peek(a_deque):
     value = a_deque.pop()
     a_deque.append(value)
     return value
-
 
 # initialize our stuff
 stack = deque()
@@ -118,6 +107,7 @@ while (True):
         
     # now we go into the deep...
     # press the next button for the current value
+
     button_to_press = next_button[history[current_value]]
     history[current_value] = button_to_press
     
@@ -133,7 +123,7 @@ while (True):
         new_value = handle_button(current_value, button_to_press)
 
         if len(str(new_value)) >= 5:
-            # don't bother we'll try the next key
+            # don't bother we'll try the next button
             pass
         elif new_value in history.keys():
             # don't bother we'll be there on our way back
@@ -144,16 +134,8 @@ while (True):
             history[new_value] = None   
 
 
-print("we zijn er uit...")
-
+print("we are done")
 answer_2 = sum(int(i) for i in history.keys())
 
 print(f'\n => answer part 2 : {answer_2} \n')
-
-
-
-
-
-
-
 
