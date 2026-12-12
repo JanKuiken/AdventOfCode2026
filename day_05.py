@@ -34,7 +34,7 @@ def handle_button(current_value, button):
         else:
             return '0'
     elif button == 'oct':
-        return oct(current_integer_value)[2:]
+        return oct(current_integer_value)[2:] # strip the '0o' prefix oct() gives us
     elif '->' in button:
         i1_str, i2_str = button.split('->')
         return current_value.replace(i1_str, i2_str)
@@ -51,11 +51,11 @@ def handle_button(current_value, button):
         else:
             raise ValueError('oops, should not have happened....')
 
+
 # oke let's go
 every_number_within_three_button_presses = set()
 
 for number_of_pushes in [1,2,3]:
-
     for selected_buttons in combinations_with_replacement(buttons, number_of_pushes):
         for pushed_buttons in permutations(selected_buttons):
         
@@ -82,9 +82,9 @@ print(f'\n => answer part 1 : {answer_1} \n')
 
 # create confienience dictionary:
 next_button = {k:v for k,v in zip([None] + buttons, buttons+['done'])}
+aoc.pprint(next_button)
 
 from collections import deque
-
 # hmm..., a deque has not a peek method.., let's roll our own.
 def peek(a_deque):
     value = a_deque.pop()
@@ -93,10 +93,12 @@ def peek(a_deque):
 
 # initialize our stuff
 stack = deque()
-stack.append('0')        # we start at 0 (as a string)
-history = {'0' : None}   # we haven't push any button at None
+history = dict()
+stack.append('0')     # we start at 0 (as a string)
+history['0'] = None   # we haven't yet pushed any button '0'
 
-while (True):
+
+while (True):         # continue always untill we'll 'break'
 
     current_value = peek(stack)
 
