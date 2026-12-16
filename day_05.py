@@ -103,8 +103,7 @@ while (True):         # continue always untill we'll 'break'
     current_value = peek(stack)
 
     # this is the end...
-    if current_value == '0' and next_button[history['0']] == 'done':
-        history['0'] = 'done'  # only to finalize the administration
+    if current_value == '0' and next_button[history[current_value]] == 'done':
         break
         
     # now we go into the deep...
@@ -117,7 +116,7 @@ while (True):         # continue always untill we'll 'break'
 
     if button_to_press == 'done':
     
-        # we are done for this button, let's back track
+        # we are done for this value, let's back track
         stack.pop()
 
     else:
