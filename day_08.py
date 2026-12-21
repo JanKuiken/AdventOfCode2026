@@ -2,8 +2,8 @@
 Advent of Code 2026, day 8
 """
 import aoc_lib as aoc
+from math import sqrt
 
-#lines = aoc.lines_from_file('test_input_08.txt')
 lines = aoc.lines_from_file('input_08.txt')
 
 # parse the input
@@ -11,32 +11,40 @@ seed   =     lines[0].split(': ')[-1]
 start  = int(lines[1].split(': ')[-1])
 length = int(lines[2].split(': ')[-1])
 
-print('seed, start, length :', seed, start, length)
+# two functions, see day_08_with_comments.py for some details
 
-total_length_required = start + length
+def is_copied_from_index(index):
+    k = index - len(seed) 
+    float_n = (-1 + sqrt(1+8*k)) / 2
+    n = int(float_n)
+    if float_n > n:
+        n += 1
+    len_extended = len(seed) + (n * (n + 1)) // 2
+    delta = index - (len_extended - n)
+    copied_from_index = 2 * n - delta
+    return copied_from_index
 
-# for Python convinience change seed string to a list of chars
-seed = [c for c in seed]
-extended_seed = seed.copy()
+def is_copied_ultimatly_from_index(index):
+    while index > len(seed):
+        index = is_copied_from_index(index)
+    return index
 
-step = 1
-while(True):
-    if len(extended_seed) > total_length_required:
-        break
-    # extend the seed according the algorithm...
-    extension = extended_seed[step - 1: step - 1 + step]
-    extension.reverse()
-    extended_seed += extension
-    print(step - 1, step - 1 + step, ''.join(extended_seed), len(extended_seed))
-    step += 1
+# let's go...
+password = ''
+for index in range(start, start + length):
+    password += seed[is_copied_ultimatly_from_index(index) -1]
 
-answer_1 = ''.join(extended_seed[start-1 : start-1+length])
+print(f'\n => answer part 1 : {password} \n')
 
-print(f'\n => answer part 1 : {answer_1} \n')
 
 # ===== Part 2 =================================================
 
-answer_2 = None
+a_whole_lot = 100_000_000_000_000  # dat is echt heel veul...
+start += a_whole_lot
 
-print(f'\n => answer part 2 : {answer_2} \n')
+password = ''
+for index in range(start, start + length):
+    password += seed[is_copied_ultimatly_from_index(index) -1]
+
+print(f'\n => answer part 2 : {password} \n')
 
