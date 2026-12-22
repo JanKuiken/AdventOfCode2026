@@ -14,26 +14,31 @@ length = int(lines[2].split(': ')[-1])
 
 print('seed, start, length :', seed, start, length)
 
+# ===== Part 1 =================================================
+
+# part 1 is pretty straight forward, we extend the seed to
+# the length required to retrieve the password...
+
 total_length_required = start + length
 
 # for Python convinience change seed string to a list of chars
-seed = [c for c in seed]
-extended_seed = seed.copy()
+list_seed = [c for c in seed]
+extended_list_seed = list_seed.copy()
 
 step = 1
 while(True):
-    if len(extended_seed) > total_length_required:
+    if len(extended_list_seed) > total_length_required:
         break
     # extend the seed according the algorithm...
-    extension = extended_seed[step - 1: step - 1 + step]
+    extension = extended_list_seed[step - 1: step - 1 + step]
     extension.reverse()
-    extended_seed += extension
+    extended_list_seed += extension
     # print(step - 1, step - 1 + step, ''.join(extended_seed), len(extended_seed))
     step += 1
 
-password = ''.join(extended_seed[start-1 : start-1+length])
+answer_1 = ''.join(extended_list_seed[start-1 : start-1+length])
 
-print(f'\n => answer part 1 : {password} \n')
+print(f'\n => answer part 1 : {answer_1} \n')
 
 # ===== Part 2 =================================================
 

@@ -11,7 +11,8 @@ seed   =     lines[0].split(': ')[-1]
 start  = int(lines[1].split(': ')[-1])
 length = int(lines[2].split(': ')[-1])
 
-# two functions, see day_08_with_comments.py for some details
+print('seed, start, length :', seed, start, length)
+
 
 def is_copied_from_index(index):
     k = index - len(seed) 
@@ -19,32 +20,32 @@ def is_copied_from_index(index):
     n = int(float_n)
     if float_n > n:
         n += 1
-    len_extended = len(seed) + (n * (n + 1)) // 2
-    delta = index - (len_extended - n)
-    copied_from_index = 2 * n - delta
+    extended_length = len(seed) + (n * (n + 1)) // 2
+    delta = extended_length - index
+    copied_from_index = n + delta
     return copied_from_index
 
-def is_copied_ultimatly_from_index(index):
+def is_copied_from_seed_index(index):
     while index > len(seed):
         index = is_copied_from_index(index)
     return index
 
-# let's go...
-password = ''
-for index in range(start, start + length):
-    password += seed[is_copied_ultimatly_from_index(index) -1]
+def password(start, length):
+    password = ''
+    for index in range(start, start + length):
+        seed_index = is_copied_from_seed_index(index)
+        password += seed[seed_index -1]
+    return password
 
-print(f'\n => answer part 1 : {password} \n')
 
+print(f'\n => answer part 1 : {password(start, length)} \n')
 
 # ===== Part 2 =================================================
 
 a_whole_lot = 100_000_000_000_000  # dat is echt heel veul...
 start += a_whole_lot
 
-password = ''
-for index in range(start, start + length):
-    password += seed[is_copied_ultimatly_from_index(index) -1]
+print('start for part 2 :', start)
 
-print(f'\n => answer part 2 : {password} \n')
+print(f'\n => answer part 2 : {password(start, length)} \n')
 
